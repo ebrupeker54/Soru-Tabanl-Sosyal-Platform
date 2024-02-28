@@ -1,0 +1,10 @@
+@soru_tabanli_sosyal_platform_HostAddress = http://localhost:5167
+
+GET {{soru_tabanli_sosyal_platform_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{soru_tabanli_sosyal_platform_HostAddress}}/api/comments
+
+###

@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\soru_tabanli_sosyal_platform.props" />
+</Project>

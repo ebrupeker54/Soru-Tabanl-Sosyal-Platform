@@ -1,0 +1,17 @@
+﻿using Microsoft.EntityFrameworkCore;
+using soru_tabanli_sosyal_platform.Entities;
+
+namespace soru_tabanli_sosyal_platform.Data
+{
+    public class DataContext(IConfiguration configuration) : DbContext
+    {
+        private readonly  IConfiguration configuration = configuration;
+
+        public DbSet<Comments> Comments { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.UseNpgsql(configuration.GetConnectionString("DataContext"));
+        }
+    }
+}
