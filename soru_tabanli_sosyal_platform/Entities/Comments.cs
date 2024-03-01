@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace soru_tabanli_sosyal_platform.Entities
 {
     [Table("comments")]
-    public class Comments
+    public class Comments : BaseEntity
     {
         [Column("comments_id")]
         public int CommentsId { get; set; }

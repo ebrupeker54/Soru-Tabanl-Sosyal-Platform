@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\soru_tabanli_sosyal_platform.props" />
-</Project>

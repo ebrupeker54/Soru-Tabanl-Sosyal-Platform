@@ -20,6 +20,26 @@
     ]
   },
   {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.QuestionsController",
+    "Method": "GetAllQuestions",
+    "RelativePath": "api/Questions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[soru_tabanli_sosyal_platform.Entities.Questions, soru_tabanli_sosyal_platform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.WeatherForecastController",
     "Method": "Get",
     "RelativePath": "WeatherForecast",
