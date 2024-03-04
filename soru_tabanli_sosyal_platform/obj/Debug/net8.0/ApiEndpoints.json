@@ -7,37 +7,49 @@
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": [
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.CommentsController",
+    "Method": "CreateComment",
+    "RelativePath": "api/Comments/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[soru_tabanli_sosyal_platform.Entities.Comments, soru_tabanli_sosyal_platform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
+        "Name": "commentDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.CommentDto",
+        "IsRequired": true
       }
-    ]
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.QuestionsController",
-    "Method": "GetAllQuestions",
+    "Method": "GetAllQuestion",
     "RelativePath": "api/Questions",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": [
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.QuestionsController",
+    "Method": "CreateQuestion",
+    "RelativePath": "api/Questions/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[soru_tabanli_sosyal_platform.Entities.Questions, soru_tabanli_sosyal_platform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
+        "Name": "questionDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.QuestionDto",
+        "IsRequired": true
       }
-    ]
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.WeatherForecastController",

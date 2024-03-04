@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using soru_tabanli_sosyal_platform.Entities;
+using soru_tabanli_sosyal_platform.Models.Dto;
+using soru_tabanli_sosyal_platform.Services;
 
 namespace soru_tabanli_sosyal_platform.Controllers
 {
@@ -8,21 +10,48 @@ namespace soru_tabanli_sosyal_platform.Controllers
     [ApiController]
     public class QuestionsController : ControllerBase 
     {
-        [HttpGet]
-        public ActionResult<List<Questions>> GetAllQuestions()
+        private readonly QuestionService _questionService;
+        public QuestionsController(QuestionService questionService)
         {
-            var questions = new List<Questions>
+            _questionService = questionService;
+        }
+
+        [HttpGet]
+
+        public async Task<IActionResult> GetAllQuestion()
+        {
+            try
             {
-                new Questions
-                {
-                    QuestionsId = 1,
-                    Content = "soru eklendi",
-                    StarDate = DateTime.Now,
-                    //EndDate = 2024-03-24
-                }
-            };
-                return Ok(questions);
+                var question = await _questionService.GetAllQuestionsAsync();
+                return Ok(question);
             }
-        
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
+        [HttpPost("Create")]
+        public async Task<IActionResult> CreateQuestion([FromBody] QuestionDto questionDto)
+        {
+            try
+            {
+                var questions = new Questions
+                {
+                    Content = questionDto.Content,
+                    StarDate = questionDto.StartDate,
+                    EndDate = questionDto.EndDate,
+                    IsExpired = questionDto.IsExpired,
+
+                };
+                var createdQuestion = await _questionService.CreateQuestionAsync(questions);
+                return Ok(createdQuestion);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+
+        }
     }
 }

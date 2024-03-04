@@ -8,6 +8,7 @@ namespace soru_tabanli_sosyal_platform.Data
         private readonly  IConfiguration configuration = configuration;
 
         public DbSet<Comments> Comments { get; set; }
+        public DbSet<Questions> Questions { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
