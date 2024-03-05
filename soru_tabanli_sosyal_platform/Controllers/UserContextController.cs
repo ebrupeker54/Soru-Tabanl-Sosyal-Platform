@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using soru_tabanli_sosyal_platform.Entities;
+using soru_tabanli_sosyal_platform.Models.Dto;
+using soru_tabanli_sosyal_platform.Services;
 
 namespace soru_tabanli_sosyal_platform.Controllers
 {
@@ -7,5 +9,47 @@ namespace soru_tabanli_sosyal_platform.Controllers
     [ApiController]
     public class UserContextController : ControllerBase
     {
+        private readonly UserContextService _usercontextService;
+        public UserContextController(UserContextService usercontextService)
+        {
+            _usercontextService = usercontextService;
+        }
+
+        [HttpGet]
+
+        public async Task<IActionResult> GetAllUserContext()
+        {
+            try
+            {
+                var usercontext = await _usercontextService.GetAllUserContextAsync();
+                return Ok(usercontext);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
+        [HttpPost("Create")]
+        public async Task<IActionResult> CreateUserContext([FromBody] UserContextDto userContextDto)
+        {
+            try
+            {
+                var userContext = new UserContext
+                {
+                    Image = userContextDto.Image,
+                    name = userContextDto.name,
+                    surname = userContextDto.surname,
+                    resume = userContextDto.resume,
+                };
+                var createdUserContext = await _usercontextService.CreateUserContextAsync(userContext);
+                return Ok(createdUserContext);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+
+        }
     }
 }

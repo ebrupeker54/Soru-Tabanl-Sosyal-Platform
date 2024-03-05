@@ -36,7 +36,15 @@ namespace soru_tabanli_sosyal_platform.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("content");
 
+                    b.Property<int?>("CreateUser")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuestionsId")
+                        .HasColumnType("integer");
+
                     b.HasKey("CommentsId");
+
+                    b.HasIndex("QuestionsId");
 
                     b.ToTable("comments");
                 });
@@ -67,6 +75,50 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.HasKey("QuestionsId");
 
                     b.ToTable("quesitons");
+                });
+
+            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.UserContext", b =>
+                {
+                    b.Property<int>("UserContextId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("usercontext_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UserContextId"));
+
+                    b.Property<int?>("CreateUser")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Image")
+                        .HasColumnType("text");
+
+                    b.Property<string>("name")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("resume")
+                        .HasColumnType("text");
+
+                    b.Property<string>("surname")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("surname");
+
+                    b.HasKey("UserContextId");
+
+                    b.ToTable("usercontext");
+                });
+
+            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Comments", b =>
+                {
+                    b.HasOne("soru_tabanli_sosyal_platform.Entities.Questions", "Questions")
+                        .WithMany()
+                        .HasForeignKey("QuestionsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Questions");
                 });
 #pragma warning restore 612, 618
         }

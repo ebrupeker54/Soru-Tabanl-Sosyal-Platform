@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using soru_tabanli_sosyal_platform.Entities;
 using soru_tabanli_sosyal_platform.Models.Dto;
 using soru_tabanli_sosyal_platform.Services;
@@ -8,7 +7,7 @@ namespace soru_tabanli_sosyal_platform.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CommentsController : ControllerBase
+    public class CommentsController : ControllerBase 
     {
         private readonly CommentService _commentService;
         public CommentsController(CommentService commentService)
@@ -39,7 +38,7 @@ namespace soru_tabanli_sosyal_platform.Controllers
                 var comments = new Comments
                 {
                     Content = commentDto.Content,
-                    //QuestionsId = commentDto.QuestionsId,
+                    QuestionsId = commentDto.QuestionsId,
                     //UserId = commentDto.UserId,
                 };
                 var createdComment = await _commentService.CreateCommentAsync(comments);

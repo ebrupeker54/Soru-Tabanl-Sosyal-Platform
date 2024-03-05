@@ -3,10 +3,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace soru_tabanli_sosyal_platform.Entities
 {
-    [Table("quesitons")]
+    [Table("questions")]
     public class Questions
     {
-        [Column("quesitons_id")]
+        [Column("questions_id")]
         public int QuestionsId { get; set; }
         [Column("content")]
         [MaxLength(100)]

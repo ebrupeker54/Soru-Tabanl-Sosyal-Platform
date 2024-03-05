@@ -11,5 +11,7 @@ namespace soru_tabanli_sosyal_platform.Entities
         [Column("content")]
         [MaxLength(100)]
         public string Content { get; set; }
+        public int QuestionsId { get; set; }
+        public Questions Questions { get; set; }
     }
 }

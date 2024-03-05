@@ -52,6 +52,32 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UserContextController",
+    "Method": "GetAllUserContext",
+    "RelativePath": "api/UserContext",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UserContextController",
+    "Method": "CreateUserContext",
+    "RelativePath": "api/UserContext/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "usercontextDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.UserContextDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.WeatherForecastController",
     "Method": "Get",
     "RelativePath": "WeatherForecast",

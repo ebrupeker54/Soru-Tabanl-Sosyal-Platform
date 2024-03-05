@@ -17,6 +17,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<CommentService>();
 builder.Services.AddScoped<QuestionService>();
+builder.Services.AddScoped<UserContextService>();
 
 
 var app = builder.Build();

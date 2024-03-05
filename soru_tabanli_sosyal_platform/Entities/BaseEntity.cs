@@ -2,5 +2,6 @@
 
 public class BaseEntity
 {
+    public int? CreateUser {  get; set; }
 
 }

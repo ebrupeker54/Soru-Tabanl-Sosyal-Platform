@@ -1,10 +1,5 @@
 ﻿using soru_tabanli_sosyal_platform.Entities;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using Microsoft.AspNetCore.Mvc;
 using soru_tabanli_sosyal_platform.Data;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
 namespace soru_tabanli_sosyal_platform.Services

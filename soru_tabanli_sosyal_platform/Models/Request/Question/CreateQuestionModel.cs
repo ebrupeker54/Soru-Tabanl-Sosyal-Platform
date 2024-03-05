@@ -1,6 +1,6 @@
-﻿namespace soru_tabanli_sosyal_platform.Models.Questions
+﻿namespace soru_tabanli_sosyal_platform.Models.Request.Question
 {
-    public class QuestionModel
+    public class CreateQuestionModel
     {
         public int QuestionsId { get; set; }
         public string Content { get; set; }
