@@ -8,6 +8,4 @@ public class CreateCommentModel
     public int CommentsId { get; set; }
     [Required]
     public string Content { get; set; }
-    public int QuestionsId { get; set; }
-    public Questions Questions { get; set; }
 }

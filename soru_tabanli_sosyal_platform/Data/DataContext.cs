@@ -10,6 +10,9 @@ namespace soru_tabanli_sosyal_platform.Data
         public DbSet<Comments> Comments { get; set; }
         public DbSet<Questions> Questions { get; set; }
         public DbSet<UserContext> UserContext { get; set; }
+        public DbSet<Jobs> Jobs { get; set; }
+        public DbSet<Roles> Roles { get; set; }
+        public DbSet<Users> Users { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("soru_tabanli_sosyal_platform")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+08d619a121e20c572fdfbd573512003233db4268")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7488c2826c58cef2d41745534ec94d09b9b39e5")]
 [assembly: System.Reflection.AssemblyProductAttribute("soru_tabanli_sosyal_platform")]
 [assembly: System.Reflection.AssemblyTitleAttribute("soru_tabanli_sosyal_platform")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

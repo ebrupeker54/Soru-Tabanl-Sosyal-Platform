@@ -11,6 +11,43 @@
   },
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.CommentsController",
+    "Method": "UpdateComment",
+    "RelativePath": "api/Comments/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "commentDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.CommentDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.CommentsController",
+    "Method": "DeleteComment",
+    "RelativePath": "api/Comments/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.CommentsController",
     "Method": "CreateComment",
     "RelativePath": "api/Comments/Create",
     "HttpMethod": "POST",
@@ -26,8 +63,71 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.JobsController",
+    "Method": "GetAllJobs",
+    "RelativePath": "api/Jobs",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.JobsController",
+    "Method": "CreateJob",
+    "RelativePath": "api/Jobs/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "jobDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.JobDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.JobsController",
+    "Method": "DeleteJob",
+    "RelativePath": "api/Jobs/Delete",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.JobsController",
+    "Method": "UpdateJob",
+    "RelativePath": "api/Jobs/Update",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "jobDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.JobDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.QuestionsController",
-    "Method": "GetAllQuestion",
+    "Method": "GetAllQuestions",
     "RelativePath": "api/Questions",
     "HttpMethod": "GET",
     "IsController": true,
@@ -52,6 +152,106 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.QuestionsController",
+    "Method": "DeleteQuestion",
+    "RelativePath": "api/Questions/Delete",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.QuestionsController",
+    "Method": "UpdateQuestion",
+    "RelativePath": "api/Questions/Update",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "questionDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.QuestionDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.RolesController",
+    "Method": "GetAllRoles",
+    "RelativePath": "api/Roles",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.RolesController",
+    "Method": "CreateRole",
+    "RelativePath": "api/Roles/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roleDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.RoleDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.RolesController",
+    "Method": "DeleteRole",
+    "RelativePath": "api/Roles/Delete",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.RolesController",
+    "Method": "UpdateRole",
+    "RelativePath": "api/Roles/Update",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "roleDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.RoleDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UserContextController",
     "Method": "GetAllUserContext",
     "RelativePath": "api/UserContext",
@@ -70,8 +270,108 @@
     "Order": 0,
     "Parameters": [
       {
+        "Name": "userContextDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.UserContextDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UserContextController",
+    "Method": "DeleteUserContext",
+    "RelativePath": "api/UserContext/Delete",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UserContextController",
+    "Method": "UpdateUserContext",
+    "RelativePath": "api/UserContext/Update",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
         "Name": "usercontextDto",
         "Type": "soru_tabanli_sosyal_platform.Models.Dto.UserContextDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UsersController",
+    "Method": "GetAllUsers",
+    "RelativePath": "api/Users",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UsersController",
+    "Method": "CreateUser",
+    "RelativePath": "api/Users/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.UserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UsersController",
+    "Method": "DeleteUser",
+    "RelativePath": "api/Users/Delete",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.UsersController",
+    "Method": "UpdateUser",
+    "RelativePath": "api/Users/Update",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "userDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.UserDto",
         "IsRequired": true
       }
     ],

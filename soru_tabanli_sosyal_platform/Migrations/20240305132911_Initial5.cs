@@ -17,12 +17,12 @@ namespace soru_tabanli_sosyal_platform.Migrations
                 type: "integer",
                 nullable: true);
 
-            migrationBuilder.AddColumn<int>(
-                name: "QuestionsId",
-                table: "comments",
-                type: "integer",
-                nullable: false,
-                defaultValue: 0);
+            //migrationBuilder.AddColumn<int>(
+            //    name: "QuestionsId",
+            //    table: "comments",
+            //    type: "integer",
+            //    nullable: false,
+            //    defaultValue: 0);
 
             migrationBuilder.CreateTable(
                 name: "usercontext",
@@ -41,41 +41,41 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     table.PrimaryKey("PK_usercontext", x => x.usercontext_id);
                 });
 
-            migrationBuilder.CreateIndex(
-                name: "IX_comments_QuestionsId",
-                table: "comments",
-                column: "QuestionsId");
+            //migrationBuilder.CreateIndex(
+            //    name: "IX_comments_QuestionsId",
+            //    table: "comments",
+            //    column: "QuestionsId");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_comments_quesitons_QuestionsId",
-                table: "comments",
-                column: "QuestionsId",
-                principalTable: "quesitons",
-                principalColumn: "quesitons_id",
-                onDelete: ReferentialAction.Cascade);
+            //migrationBuilder.AddForeignKey(
+            //    name: "FK_comments_quesitons_QuestionsId",
+            //    table: "comments",
+            //    column: "QuestionsId",
+            //    principalTable: "quesitons",
+            //    principalColumn: "quesitons_id",
+            //    onDelete: ReferentialAction.Cascade);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_comments_quesitons_QuestionsId",
-                table: "comments");
+            //migrationBuilder.DropForeignKey(
+            //    name: "FK_comments_quesitons_QuestionsId",
+            //    table: "comments");
 
             migrationBuilder.DropTable(
                 name: "usercontext");
 
-            migrationBuilder.DropIndex(
-                name: "IX_comments_QuestionsId",
-                table: "comments");
+            //migrationBuilder.DropIndex(
+            //    name: "IX_comments_QuestionsId",
+            //    table: "comments");
 
             migrationBuilder.DropColumn(
                 name: "CreateUser",
                 table: "comments");
 
-            migrationBuilder.DropColumn(
-                name: "QuestionsId",
-                table: "comments");
+            //migrationBuilder.DropColumn(
+            //    name: "QuestionsId",
+            //    table: "comments");
         }
     }
 }

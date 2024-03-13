@@ -36,17 +36,50 @@ namespace soru_tabanli_sosyal_platform.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("content");
 
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int?>("CreateUser")
                         .HasColumnType("integer");
 
-                    b.Property<int>("QuestionsId")
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("UpdatedUser")
                         .HasColumnType("integer");
 
                     b.HasKey("CommentsId");
 
-                    b.HasIndex("QuestionsId");
-
                     b.ToTable("comments");
+                });
+
+            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Jobs", b =>
+                {
+                    b.Property<int>("JobsId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("jobs_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("JobsId"));
+
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CreateUser")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("UpdatedUser")
+                        .HasColumnType("integer");
+
+                    b.HasKey("JobsId");
+
+                    b.ToTable("jobs");
                 });
 
             modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Questions", b =>
@@ -54,7 +87,7 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.Property<int>("QuestionsId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("quesitons_id");
+                        .HasColumnName("questions_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("QuestionsId"));
 
@@ -63,18 +96,59 @@ namespace soru_tabanli_sosyal_platform.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("content");
 
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CreateUser")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("IsExpired")
                         .HasColumnType("boolean");
 
-                    b.Property<DateTime>("StarDate")
+                    b.Property<DateTime>("StartDate")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("UpdatedUser")
+                        .HasColumnType("integer");
 
                     b.HasKey("QuestionsId");
 
-                    b.ToTable("quesitons");
+                    b.ToTable("questions");
+                });
+
+            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Roles", b =>
+                {
+                    b.Property<int>("RolesId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("roles_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("RolesId"));
+
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CreateUser")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("UpdatedUser")
+                        .HasColumnType("integer");
+
+                    b.HasKey("RolesId");
+
+                    b.ToTable("roles");
                 });
 
             modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.UserContext", b =>
@@ -86,11 +160,20 @@ namespace soru_tabanli_sosyal_platform.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UserContextId"));
 
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int?>("CreateUser")
                         .HasColumnType("integer");
 
                     b.Property<string>("Image")
                         .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("UpdatedUser")
+                        .HasColumnType("integer");
 
                     b.Property<string>("name")
                         .HasMaxLength(50)
@@ -110,15 +193,36 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.ToTable("usercontext");
                 });
 
-            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Comments", b =>
+            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Users", b =>
                 {
-                    b.HasOne("soru_tabanli_sosyal_platform.Entities.Questions", "Questions")
-                        .WithMany()
-                        .HasForeignKey("QuestionsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<int>("UsersId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("users_id");
 
-                    b.Navigation("Questions");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UsersId"));
+
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CreateUser")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("UpdatedUser")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("text");
+
+                    b.HasKey("UsersId");
+
+                    b.ToTable("users");
                 });
 #pragma warning restore 612, 618
         }

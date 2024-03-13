@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using soru_tabanli_sosyal_platform.Data;
 using soru_tabanli_sosyal_platform.Entities;
+using soru_tabanli_sosyal_platform.Models.Dto;
 
 namespace soru_tabanli_sosyal_platform.Services
 {
@@ -38,6 +39,52 @@ namespace soru_tabanli_sosyal_platform.Services
             catch (Exception)
             {
                 throw;
+            }
+        }
+        public async Task<UserContext> UpdateUserContextAsync(int id, UserContextDto usercontextDto)
+        {
+            try
+            {
+                var usercontextToUpdate = await _context.UserContext.FindAsync(id);
+                if (usercontextToUpdate == null)
+                {
+                    return null;
+                }
+
+                // UserContextDto'dan gelen verilerle kullanıcı içeriğini güncelle
+                usercontextToUpdate.Image = usercontextDto.Image;
+                usercontextToUpdate.name = usercontextDto.name;
+                usercontextToUpdate.surname = usercontextDto.surname;
+                usercontextToUpdate.resume = usercontextDto.resume;
+
+                await _context.SaveChangesAsync();
+
+                return usercontextToUpdate;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error occurred while updating comment.", ex);
+            }
+        }
+
+        public async Task<UserContext> DeleteUserContextAsync(int id)
+        {
+            try
+            {
+                var usercontextToDelete = await _context.UserContext.FindAsync(id);
+                if (usercontextToDelete == null)
+                {
+                    return null;
+                }
+
+                _context.UserContext.Remove(usercontextToDelete);
+                await _context.SaveChangesAsync();
+
+                return usercontextToDelete;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error occurred while deleting comment.", ex);
             }
         }
     }

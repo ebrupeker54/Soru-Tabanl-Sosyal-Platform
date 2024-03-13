@@ -18,6 +18,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<CommentService>();
 builder.Services.AddScoped<QuestionService>();
 builder.Services.AddScoped<UserContextService>();
+builder.Services.AddScoped<JobService>();
+builder.Services.AddScoped<RoleService>();
+builder.Services.AddScoped<UserService>();
 
 
 var app = builder.Build();

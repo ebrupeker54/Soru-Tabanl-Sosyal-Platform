@@ -38,8 +38,6 @@ namespace soru_tabanli_sosyal_platform.Controllers
                 var comments = new Comments
                 {
                     Content = commentDto.Content,
-                    QuestionsId = commentDto.QuestionsId,
-                    //UserId = commentDto.UserId,
                 };
                 var createdComment = await _commentService.CreateCommentAsync(comments);
                 return Ok(createdComment);
@@ -50,6 +48,41 @@ namespace soru_tabanli_sosyal_platform.Controllers
             }
             
         }
-        
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateComment(int id, [FromBody] CommentDto commentDto)
+        {
+            try
+            {
+                var updatedComment = await _commentService.UpdateCommentAsync(id, commentDto);
+                if (updatedComment == null)
+                {
+                    return NotFound();
+                }
+                return Ok(updatedComment);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteComment(int id)
+        {
+            try
+            {
+                var deletedComment = await _commentService.DeleteCommentAsync(id);
+                if (deletedComment == null)
+                {
+                    return NotFound();
+                }
+                return Ok(deletedComment);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
     }
 }

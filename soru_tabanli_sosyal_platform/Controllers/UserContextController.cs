@@ -49,7 +49,41 @@ namespace soru_tabanli_sosyal_platform.Controllers
             {
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
+        }
+        [HttpPut("Update")]
+        public async Task<IActionResult> UpdateUserContext(int id, [FromBody] UserContextDto usercontextDto)
+        {
+            try
+            {
+                var updatedUserContext = await _usercontextService.UpdateUserContextAsync(id, usercontextDto);
+                if (updatedUserContext == null)
+                {
+                    return NotFound();
+                }
+                return Ok(updatedUserContext);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
 
+        [HttpDelete("Delete")]
+        public async Task<IActionResult> DeleteUserContext(int id)
+        {
+            try
+            {
+                var deletedUserContext = await _usercontextService.DeleteUserContextAsync(id);
+                if (deletedUserContext == null)
+                {
+                    return NotFound();
+                }
+                return Ok(deletedUserContext);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
     }
 }

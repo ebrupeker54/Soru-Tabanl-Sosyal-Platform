@@ -1,6 +1,12 @@
-﻿namespace soru_tabanli_sosyal_platform.Entities
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace soru_tabanli_sosyal_platform.Entities
 {
-    public class Jobs
+    [Table("jobs")]
+    public class Jobs : BaseEntity
     {
+        [Column("jobs_id")]
+        public int JobsId { get; set; }
+        public string Name { get; set; }
     }
 }
