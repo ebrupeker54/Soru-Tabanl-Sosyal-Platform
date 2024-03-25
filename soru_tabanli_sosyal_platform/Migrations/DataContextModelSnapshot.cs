@@ -42,13 +42,21 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.Property<int?>("CreateUser")
                         .HasColumnType("integer");
 
+                    b.Property<int>("QuestionsId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("UpdatedUser")
                         .HasColumnType("integer");
 
+                    b.Property<int>("UsersId")
+                        .HasColumnType("integer");
+
                     b.HasKey("CommentsId");
+
+                    b.HasIndex("QuestionsId");
 
                     b.ToTable("comments");
                 });
@@ -169,10 +177,16 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.Property<string>("Image")
                         .HasColumnType("text");
 
+                    b.Property<int>("JobsId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("UpdatedUser")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UsersId")
                         .HasColumnType("integer");
 
                     b.Property<string>("name")
@@ -211,6 +225,9 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.Property<string>("Password")
                         .HasColumnType("text");
 
+                    b.Property<int>("RolesId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("timestamp with time zone");
 
@@ -223,6 +240,17 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.HasKey("UsersId");
 
                     b.ToTable("users");
+                });
+
+            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Comments", b =>
+                {
+                    b.HasOne("soru_tabanli_sosyal_platform.Entities.Questions", "Questions")
+                        .WithMany()
+                        .HasForeignKey("QuestionsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Questions");
                 });
 #pragma warning restore 612, 618
         }

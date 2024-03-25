@@ -16,6 +16,8 @@ namespace soru_tabanli_sosyal_platform.Entities
         [MaxLength(50)]
         public string surname { get; set; }
         public string resume { get; set; }
+        public int JobsId { get; set; }
+        public int UsersId { get; set; }
      }
 
 }

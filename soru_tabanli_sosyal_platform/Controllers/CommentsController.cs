@@ -38,6 +38,7 @@ namespace soru_tabanli_sosyal_platform.Controllers
                 var comments = new Comments
                 {
                     Content = commentDto.Content,
+           
                 };
                 var createdComment = await _commentService.CreateCommentAsync(comments);
                 return Ok(createdComment);
@@ -49,7 +50,7 @@ namespace soru_tabanli_sosyal_platform.Controllers
             
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("Update")]
         public async Task<IActionResult> UpdateComment(int id, [FromBody] CommentDto commentDto)
         {
             try
@@ -67,7 +68,7 @@ namespace soru_tabanli_sosyal_platform.Controllers
             }
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("Delete")]
         public async Task<IActionResult> DeleteComment(int id)
         {
             try
