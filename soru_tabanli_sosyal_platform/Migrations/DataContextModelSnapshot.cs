@@ -90,6 +90,38 @@ namespace soru_tabanli_sosyal_platform.Migrations
                     b.ToTable("jobs");
                 });
 
+            modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Login", b =>
+                {
+                    b.Property<int>("LoginId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("login_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("LoginId"));
+
+                    b.Property<DateTime?>("CreateDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("CreateUser")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("UpdatedUser")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Username")
+                        .HasColumnType("text");
+
+                    b.HasKey("LoginId");
+
+                    b.ToTable("login");
+                });
+
             modelBuilder.Entity("soru_tabanli_sosyal_platform.Entities.Questions", b =>
                 {
                     b.Property<int>("QuestionsId")

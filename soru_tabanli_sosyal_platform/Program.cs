@@ -21,6 +21,7 @@ builder.Services.AddScoped<UserContextService>();
 builder.Services.AddScoped<JobService>();
 builder.Services.AddScoped<RoleService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<LoginService>();
 
 
 var app = builder.Build();
@@ -35,6 +36,15 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+//CORS politikalarý
+app.UseCors(options =>
+{
+    options.WithOrigins("http://localhost:4200") // Angular uygulamanýzýn kök URL'sini buraya ekleyin
+           .AllowAnyHeader()
+           .AllowAnyMethod()
+           .AllowCredentials();
+});
 
 app.MapControllers();
 

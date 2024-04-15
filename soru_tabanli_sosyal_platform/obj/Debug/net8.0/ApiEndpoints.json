@@ -11,17 +11,12 @@
   },
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.CommentsController",
-    "Method": "UpdateComment",
-    "RelativePath": "api/Comments/{id}",
-    "HttpMethod": "PUT",
+    "Method": "CreateComment",
+    "RelativePath": "api/Comments/Create",
+    "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      },
       {
         "Name": "commentDto",
         "Type": "soru_tabanli_sosyal_platform.Models.Dto.CommentDto",
@@ -33,7 +28,7 @@
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.CommentsController",
     "Method": "DeleteComment",
-    "RelativePath": "api/Comments/{id}",
+    "RelativePath": "api/Comments/Delete",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -41,19 +36,24 @@
       {
         "Name": "id",
         "Type": "System.Int32",
-        "IsRequired": true
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []
   },
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.CommentsController",
-    "Method": "CreateComment",
-    "RelativePath": "api/Comments/Create",
-    "HttpMethod": "POST",
+    "Method": "UpdateComment",
+    "RelativePath": "api/Comments/Update",
+    "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
       {
         "Name": "commentDto",
         "Type": "soru_tabanli_sosyal_platform.Models.Dto.CommentDto",
@@ -120,6 +120,85 @@
       {
         "Name": "jobDto",
         "Type": "soru_tabanli_sosyal_platform.Models.Dto.JobDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.LoginController",
+    "Method": "GetAllLogin",
+    "RelativePath": "api/Login",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.LoginController",
+    "Method": "CreateLogin",
+    "RelativePath": "api/Login/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.LoginController",
+    "Method": "DeleteLogin",
+    "RelativePath": "api/Login/Delete/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.LoginController",
+    "Method": "Login",
+    "RelativePath": "api/Login/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "soru_tabanli_sosyal_platform.Controllers.LoginController",
+    "Method": "UpdateLogin",
+    "RelativePath": "api/Login/Update/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "loginDto",
+        "Type": "soru_tabanli_sosyal_platform.Models.Dto.LoginDto",
         "IsRequired": true
       }
     ],

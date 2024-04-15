@@ -1,9 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using soru_tabanli_sosyal_platform.Entities;
 using soru_tabanli_sosyal_platform.Models.Dto;
 using soru_tabanli_sosyal_platform.Models.Request.User;
 using soru_tabanli_sosyal_platform.Services;
+using System.Security.Claims;
+using System.Text;
 
 namespace soru_tabanli_sosyal_platform.Controllers
 {
@@ -50,6 +53,8 @@ namespace soru_tabanli_sosyal_platform.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
+
+
         [HttpPut("Update")]
         public async Task<IActionResult> UpdateUser(int id, [FromBody] UserDto userDto)
         {
