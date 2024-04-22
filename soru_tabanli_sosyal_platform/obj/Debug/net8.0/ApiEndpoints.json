@@ -154,7 +154,7 @@
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.LoginController",
     "Method": "DeleteLogin",
-    "RelativePath": "api/Login/Delete/{id}",
+    "RelativePath": "api/Login/Delete",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -162,7 +162,7 @@
       {
         "Name": "id",
         "Type": "System.Int32",
-        "IsRequired": true
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []
@@ -186,7 +186,7 @@
   {
     "ContainingType": "soru_tabanli_sosyal_platform.Controllers.LoginController",
     "Method": "UpdateLogin",
-    "RelativePath": "api/Login/Update/{id}",
+    "RelativePath": "api/Login/Update",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -194,7 +194,7 @@
       {
         "Name": "id",
         "Type": "System.Int32",
-        "IsRequired": true
+        "IsRequired": false
       },
       {
         "Name": "loginDto",

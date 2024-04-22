@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using soru_tabanli_sosyal_platform.Data;
 using soru_tabanli_sosyal_platform.Entities;
+using soru_tabanli_sosyal_platform.Enums;
+using soru_tabanli_sosyal_platform.Models;
 using soru_tabanli_sosyal_platform.Models.Dto;
 using soru_tabanli_sosyal_platform.Models.Request.User;
 using soru_tabanli_sosyal_platform.Services;
@@ -19,6 +22,86 @@ namespace soru_tabanli_sosyal_platform.Controllers
         {
             _userService = userService;
         }
+        
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly DataContext _context;
+        private readonly TokenService _tokenService;
+
+        public UsersController(UserManager<ApplicationUser> userManager, DataContext context, TokenService tokenService, ILogger<UsersController> logger)
+        {
+            _userManager = userManager;
+            _context = context;
+            _tokenService = tokenService;
+        }
+
+
+        [HttpPost]
+        [Route("register")]
+        public async Task<IActionResult> Register(RegistrationRequest request)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var result = await _userManager.CreateAsync(
+                new ApplicationUser { UserName = request.UserName, Role = Role.User },
+                request.Password!
+            );
+
+            if (result.Succeeded)
+            {
+                request.Password = "";
+                return CreatedAtAction(nameof(Register), new { role = request.Role }, request);
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(error.Code, error.Description);
+            }
+
+            return BadRequest(ModelState);
+        }
+
+
+        [HttpPost]
+        [Route("login")]
+        public async Task<ActionResult<AuthResponse>> Authenticate([FromBody] AuthRequest request)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var managedUser = await _userManager.FindByEmailAsync(request.UserName!);
+            if (managedUser == null)
+            {
+                return BadRequest("Bad credentials");
+            }
+
+            var isPasswordValid = await _userManager.CheckPasswordAsync(managedUser, request.Password!);
+            if (!isPasswordValid)
+            {
+                return BadRequest("Bad credentials");
+            }
+
+            var userInDb = _context.Users.FirstOrDefault(u => u.UserName == request.UserName);
+
+            if (userInDb is null)
+            {
+                return Unauthorized();
+            }
+
+            var accessToken = _tokenService.CreateToken(managedUser);
+            await _context.SaveChangesAsync();
+
+            return Ok(new AuthResponse
+            {
+                UserName = userInDb.UserName,
+                Token = accessToken,
+            });
+        }
+
 
         [HttpGet]
 

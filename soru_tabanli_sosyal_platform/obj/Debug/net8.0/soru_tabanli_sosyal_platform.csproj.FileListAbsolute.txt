@@ -103,3 +103,17 @@ C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_so
 C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\obj\Debug\net8.0\soru_tabanli_sosyal_platform.pdb
 C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\obj\Debug\net8.0\soru_tabanli_sosyal_platform.genruntimeconfig.cache
 C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\obj\Debug\net8.0\ref\soru_tabanli_sosyal_platform.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\yazilim.park2\source\repos\soru_tabanli_sosyal_platform\soru_tabanli_sosyal_platform\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
